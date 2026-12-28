@@ -1,5 +1,3 @@
 from .core import DworshakConfig
 
-__all__ = [
-    "DworshakConfig"
-]
+__all__ = ["DworshakConfig"]

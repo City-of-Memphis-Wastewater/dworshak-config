@@ -1,4 +1,5 @@
-# src/dworshak_config/_version.py 
+# src/dworshak_config/_version.py
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 PACKAGE_NAME = "dworshak-config"
@@ -9,15 +10,14 @@ def get_version() -> str:
         version_file = Path(__file__).parent / "VERSION"
         if version_file.exists():
             return version_file.read_text(encoding="utf-8").strip()
-    except Exception:
+    except OSError:
         pass
 
     # Try metadata (Installed)
     try:
-        from importlib.metadata import version, PackageNotFoundError
         return version(PACKAGE_NAME)
-    except (ImportError, PackageNotFoundError):
-        pass
-    return "0.0.0-unknown"
+    except PackageNotFoundError:
+        return "0.0.0-unknown"
+
 
 __version__ = get_version()

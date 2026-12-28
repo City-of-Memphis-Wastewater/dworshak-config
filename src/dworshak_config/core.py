@@ -1,17 +1,19 @@
 # src/dworshak_config/core.py
 from __future__ import annotations
-from pathlib import Path
+
 import json
-import shutil
 import logging
-from typing import Any, List
 import os
+import shutil
+from pathlib import Path
+from typing import Any, List
 
 logger = logging.getLogger(__name__)
 
 _raw_heal_json = os.getenv("DWORSHAK_CONFIG_AUTO_HEAL_JSON", "false").lower()
 AUTO_HEAL_JSON = _raw_heal_json in ("true", "1", "yes", "on")
 DEFAULT_CONFIG_PATH = Path.home() / ".dworshak" / "config.json"
+
 
 class DworshakConfig:
     def __init__(self, path: str | Path | None = None, auto_heal: bool = False):
@@ -32,18 +34,17 @@ class DworshakConfig:
             content = self.path.read_text(encoding="utf-8")
             data = json.loads(content)
             return data if isinstance(data, dict) else {}
-        
+
         except (json.JSONDecodeError, UnicodeDecodeError) as e:
             if self.auto_heal and content:
                 return self._attempt_repair(content, e)
-            
+
             logger.warning(f"⚠️ Config file '{self.path}' is corrupted: {e}")
             return {}
         except Exception as e:
             # Catch OS/Permission errors separately
             logger.error(f"❌ Critical error reading '{self.path}': {e}")
             return {}
-
 
     def _save(self, config: dict):
         """Saves the nested JSON config."""
@@ -64,9 +65,7 @@ class DworshakConfig:
         config = self.load()
 
         if not overwrite and service in config and item in config[service]:
-            logger.debug(
-                f"Skipping set of {service}/{item} — already exists and overwrite=False"
-            )
+            logger.debug(f"Skipping set of {service}/{item} — already exists and overwrite=False")
             return
         # config.setdefault(service, {})[item] = value
         if service not in config:
@@ -106,7 +105,6 @@ class DworshakConfig:
                     result.append((service, item))
         return result
 
-    
     def _attempt_repair(self, content: str, original_error: Exception) -> dict:
 
         source = "Env Var" if AUTO_HEAL_JSON else "Arg"
@@ -114,20 +112,20 @@ class DworshakConfig:
 
         try:
             from json_repair import repair_json
-            
+
             # 1. Create a safety backup before touching anything
             backup_path = self.path.with_suffix(".json.bak")
             shutil.copy(self.path, backup_path)
-            
+
             # 2. Repair the string
             repaired_json_str = repair_json(content)
             data = json.loads(repaired_json_str)
-            
+
             # 3. Save the repaired version back to disk
             self._save(data)
             logger.info(f"Successfully healed {self.path}. Original backed up to .bak")
             return data
-            
+
         except ImportError:
             logger.error("json-repair not installed. Use 'pip install dworshak-config[repair]'")
             return {}

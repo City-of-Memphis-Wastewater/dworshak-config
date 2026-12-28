@@ -1,15 +1,18 @@
 # src/dworshak_config/logging_setup.py
 from __future__ import annotations
+
 import logging
-import sys
-from rich.logging import RichHandler
+
 from rich.console import Console
+from rich.logging import RichHandler
+
 console = Console(stderr=True)
 
 logger = logging.getLogger("dworshak_config")
 
-def configure_logging_for_application(debug: bool=False,verbose: bool=False):
-    INTENT="subapp"
+
+def configure_logging_for_application(debug: bool = False, verbose: bool = False):
+    INTENT = "subapp"
 
     if debug:
         level = logging.DEBUG
@@ -23,10 +26,11 @@ def configure_logging_for_application(debug: bool=False,verbose: bool=False):
     # Remove existing handlers to avoid duplicates if called multiple times
     if logger.hasHandlers():
         logger.handlers.clear()
-        
-    handler = RichHandler(console=console, show_time=False, show_path=debug,log_time_format="[%H:%M:%S]")
+
+    handler = RichHandler(
+        console=console, show_time=False, show_path=debug, log_time_format="[%H:%M:%S]"
+    )
     handler.setFormatter(logging.Formatter("%(message)s"))
     logger.addHandler(handler)
     logger.debug(f"Debug logging enabled for {INTENT}.")
     logger.info(f"Verbose logging enabled for {INTENT}.")
-
