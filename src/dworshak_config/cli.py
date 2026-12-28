@@ -62,7 +62,7 @@ def main(
     configure_logging_for_application(debug, verbose)
 
 
-if not add_typer_helptree is None:
+if add_typer_helptree is not None:
     add_typer_helptree(app=app, console=console, version=__version__, hidden=True)
 
 
