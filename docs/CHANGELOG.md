@@ -6,6 +6,12 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.2.9] – 2026-12-28
+### Changed:
+- Add linting deps, flake8, black, isort, and pyright.
+
+---
+
 ## [0.2.8] – 2026-06-04
 ### Changed:
 - Implement new logging approach for the CLI application, using logging_setup.configure_logging_for_application()
