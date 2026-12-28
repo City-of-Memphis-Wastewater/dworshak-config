@@ -113,7 +113,7 @@ def set(
         typer.echo(final_value)
     else:
         # Shouldn't happen after successful set, but defensive
-        console.print("[red]Failed to read back value[/red]", err=True)
+        console.print("[red]Failed to read back value[/red]")
         raise typer.Exit(code=1)
 
 
