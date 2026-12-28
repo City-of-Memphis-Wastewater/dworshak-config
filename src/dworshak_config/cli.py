@@ -19,11 +19,10 @@ from .logging_setup import configure_logging_for_application
 add_typer_helptree = None
 try:
     from typer_helptree import add_typer_helptree
-except Exception:
+except ImportError:
     pass
 
 console = Console(stderr=True)
-app = typer.Typer()
 
 # Force Rich to always enable colors, even when running from a .pyz bundle
 os.environ["FORCE_COLOR"] = "1"
