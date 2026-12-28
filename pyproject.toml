@@ -75,6 +75,14 @@ build-backend = "setuptools.build_meta"
 test = [
     "pytest>=8.4.2",
 ]
+dev = [
+    "autopep8>=1.5.7",
+    "black>=23.3.0",
+    "flake8>=3.9.2",
+    "isort>=5.11.5",
+    "pyright>=1.1.414",
+    #"ruff>=0.17.8",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
