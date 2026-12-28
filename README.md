@@ -8,7 +8,7 @@ By decoupling storage from user interaction, `dworshak-config` ensures that your
 
 * **Zero Dependencies:** Pure Python standard library (`json` and `pathlib`).
 * **Service-Oriented:** Organizes settings by `service` and `item` (e.g., `config["postgres"]["port"]`).
-* **Atomic Persistence:** Automatically handles directory creation and pretty-printed JSON writes.
+* **Persistence:** Automatically handles directory creation and pretty-printed JSON writes.
 * **Fail-Safe Loading:** Gracefully handles corrupted or missing configuration files.
 
 ## Installation
