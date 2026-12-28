@@ -4,6 +4,7 @@ from pathlib import Path
 
 PACKAGE_NAME = "dworshak-config"
 
+
 def get_version() -> str:
     # Try local VERSION file (Source/Dev)
     try:

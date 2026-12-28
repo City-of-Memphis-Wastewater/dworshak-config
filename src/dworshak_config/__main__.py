@@ -8,6 +8,7 @@ try:
 except ImportError:
     typer = None
 
+
 def run() -> None:
     if typer is None:
         print(
