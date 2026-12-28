@@ -8,10 +8,6 @@ try:
 except ImportError:
     typer = None
 
-if typer is not None:
-    from .cli import app
-
-
 def run() -> None:
     if typer is None:
         print(
@@ -19,6 +15,8 @@ def run() -> None:
             file=sys.stderr,
         )
         sys.exit(1)
+
+    from .cli import app
 
     app()
 
