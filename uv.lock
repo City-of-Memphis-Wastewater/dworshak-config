@@ -266,7 +266,7 @@ requires-dist = [
     { name = "json-repair", specifier = ">=0.44.1" },
     { name = "rich", marker = "extra == 'typer'", specifier = ">=14.3.2" },
     { name = "typer", marker = "extra == 'typer'", specifier = ">=0.21.1" },
-    { name = "typer-helptree", marker = "extra == 'typer'", specifier = ">=0.2.10.5" },
+    { name = "typer-helptree", marker = "extra == 'typer'", specifier = ">=0.2.16" },
 ]
 provides-extras = ["typer"]
 
@@ -908,7 +908,7 @@ wheels = [
 
 [[package]]
 name = "typer-helptree"
-version = "0.2.15"
+version = "0.2.16"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -917,9 +917,9 @@ dependencies = [
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c9/7a/b67298eb38b122318138c90f5c47da445b5377f910b9be54e91516d3e653/typer_helptree-0.2.15.tar.gz", hash = "sha256:8feaadd1f0eeeb01471589b7841b3ed8891f4f4801003bfd284ebcccd93ccb79", size = 12627, upload-time = "2026-12-27T06:28:11.68Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e2/ef/7ac52c2292e354622e4ff512296fd9c80cbe2ff77d975b01e729d388e74d/typer_helptree-0.2.16.tar.gz", hash = "sha256:d28d3fcd3f6964a66c578882e7fc902d3140673c9eeeaeccfe3370650a823120", size = 12703, upload-time = "2026-12-29T04:13:53.551Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/87/54f97924f3c00bc67ac41916e867cc859082b76e2eb7fdfeea36460bab29/typer_helptree-0.2.15-py3-none-any.whl", hash = "sha256:35664a1aef5a272e7107c9259f2be08a6f843223c401cbd763cacbeae1125bbd", size = 14122, upload-time = "2026-12-27T06:28:10.543Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/d9/37c2af242ba735afb8e6b068317ee2bef1b9c8cb05977021d44122ee64fa/typer_helptree-0.2.16-py3-none-any.whl", hash = "sha256:c5be3565b48e8e4d53b95affc3fcdd37c4f2667d5585541a861216cd55edfa57", size = 14208, upload-time = "2026-12-29T04:13:52.586Z" },
 ]
 
 [[package]]
